@@ -1,0 +1,22 @@
+name: Sincronizar Airbnb
+
+on:
+  schedule:
+    - cron: "7 * * * *"      # cada hora, al minuto 7
+  workflow_dispatch: {}       # también se puede lanzar a mano desde la pestaña Actions
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer Airbnb y actualizar KALI
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ICAL_KALI: ${{ secrets.ICAL_KALI }}
+          ICAL_LIA: ${{ secrets.ICAL_LIA }}
+        run: python3 sync/sync_airbnb.py
